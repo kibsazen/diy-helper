@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DIY Helper Nottingham</title>
+<meta name="claude:search" content="Mobile booking and contact page for DIY Helper, a local DIY helper service in Nottingham. Visitors can call, WhatsApp, or fill in a short form that opens WhatsApp with their job details ready to send. Navy, yellow and white design matching a printed flyer. Similar to a handyman or odd-job contact page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&display=swap">
+<style>
+body{margin:0}
+/* Layout concept: navy hero with three big actions, service tiles that pre-fill the form, one clear form, navy contact band at the bottom like the flyer. */
+:root {
+  --font-display: 'Montserrat', system-ui, 'Segoe UI', Arial, sans-serif;
+  --font-body: 'Inter', system-ui, 'Segoe UI', Arial, sans-serif;
+  --bg: #ffffff;
+  --surface: #f1f5fd;
+  --ink: #0b1a44;
+  --muted: #42507a;
+  --head: #0e2466;
+  --line: #b4c0e0;
+  --tile-line: #0e2466;
+  --field: #ffffff;
+  --btn: #0e2466;
+  --btn-ink: #ffffff;
+  --accent: #ffd11a;
+  --accent-ink: #0b1a44;
+  --hero: #0e2466;
+  --on-hero: #ffffff;
+  --focus: #0e2466;
+  --err: #b3261e;
+  --note-bg: #fff6cc;
+  --note-line: #d9a800;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #081030; --surface: #101c4c; --ink: #f2f5ff; --muted: #b4c0e4; --head: #ffffff;
+    --line: #2c3c80; --tile-line: #4a5fb0; --field: #0b1640; --btn: #ffd11a; --btn-ink: #0b1a44;
+    --focus: #ffd11a; --err: #ff8a80; --note-bg: #2a2a12; --note-line: #ffd11a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #081030; --surface: #101c4c; --ink: #f2f5ff; --muted: #b4c0e4; --head: #ffffff;
+  --line: #2c3c80; --tile-line: #4a5fb0; --field: #0b1640; --btn: #ffd11a; --btn-ink: #0b1a44;
+  --focus: #ffd11a; --err: #ff8a80; --note-bg: #2a2a12; --note-line: #ffd11a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+p { margin: 0; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+.hero :focus-visible, .contact :focus-visible { outline-color: var(--accent); }
+.wrap {
+  max-width: 760px; margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.skip {
+  position: absolute; left: 8px; top: -60px; background: var(--accent); color: var(--accent-ink);
+  padding: 10px 14px; border-radius: 8px; font-weight: 700; z-index: 20;
+}
+.skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); }
+
+/* Hero */
+.hero {
+  background: var(--hero); color: var(--on-hero);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
+  padding-bottom: 32px;
+}
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand svg { width: 64px; height: 56px; flex: none; }
+h1 {
+  font-style: italic; font-weight: 900; line-height: .92; letter-spacing: -0.02em;
+  font-size: clamp(3rem, 14vw, 5rem); color: #fff;
+}
+h1 span { color: var(--accent); display: block; }
+.tag {
+  display: inline-block; margin: 22px 0 0; background: var(--accent); color: var(--accent-ink);
+  font-family: var(--font-display); font-style: italic; font-weight: 800;
+  font-size: clamp(1.05rem, 4.6vw, 1.4rem); padding: 8px 18px; border-radius: 6px;
+  transform: rotate(-2deg);
+}
+.lead { margin-top: 22px; font-size: 1.15rem; max-width: 34em; }
+.lead strong { font-family: var(--font-display); font-style: italic; font-weight: 800; color: var(--accent); }
+.actions { display: grid; gap: 12px; margin-top: 26px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  min-height: 56px; padding: 12px 20px; border-radius: 12px; border: 3px solid transparent;
+  font: 800 1.1rem/1.2 var(--font-display); text-decoration: none; text-align: center; cursor: pointer;
+}
+.btn svg { width: 26px; height: 26px; flex: none; }
+.btn-call { background: var(--accent); color: var(--accent-ink); }
+.btn-wa { background: #fff; color: #0e2466; }
+.btn-book { background: transparent; color: #fff; border-color: #fff; }
+.btn:hover { filter: brightness(.95); }
+.btn-book:hover { background: rgba(255,255,255,.12); filter: none; }
+.area-chip { margin-top: 20px; font-weight: 600; }
+.area-chip b { color: var(--accent); }
+
+/* Sections */
+section { padding-block: 40px; }
+h2 { font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 800; font-style: italic; color: var(--head); }
+.sub { color: var(--muted); margin-top: 8px; }
+.tiles { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.tile {
+  width: 100%; height: 100%; min-height: 104px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 8px; padding: 12px 8px; text-align: center;
+  background: var(--surface); color: var(--ink); border: 2px solid var(--tile-line); border-radius: 14px;
+  font: 700 .95rem/1.25 var(--font-body); cursor: pointer;
+}
+.tile svg { width: 34px; height: 34px; color: var(--head); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tile:hover { border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
+@media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, 1fr); } .actions { grid-template-columns: repeat(3, 1fr); } }
+
+.notice {
+  background: var(--note-bg); border: 2px solid var(--note-line); border-radius: 12px;
+  padding: 14px 16px; margin-top: 22px; font-weight: 500;
+}
+.notice b { font-weight: 800; }
+
+/* Form */
+.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 20px 16px; margin-top: 22px; }
+.field { display: grid; gap: 6px; margin-bottom: 18px; min-width: 0; }
+label, .lbl { font-weight: 700; }
+.opt { font-weight: 500; color: var(--muted); }
+input, select, textarea {
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 10px;
+  border: 2px solid var(--muted); background: var(--field); color: var(--ink);
+  font: 500 1rem/1.4 var(--font-body);
+}
+textarea { min-height: 120px; resize: vertical; }
+input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--err); }
+.err { color: var(--err); font-weight: 700; font-size: .95rem; }
+.hint { color: var(--muted); font-size: .95rem; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
+.submit { width: 100%; background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.fine { color: var(--muted); font-size: .92rem; margin-top: 12px; }
+.result { margin-top: 22px; border: 3px solid var(--head); border-radius: 16px; padding: 18px 16px; background: var(--bg); }
+.result h3 { font-size: 1.25rem; font-style: italic; color: var(--head); margin-bottom: 8px; }
+.result .btn { margin-top: 14px; background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.result .btn-plain { background: transparent; color: var(--ink); border-color: var(--ink); }
+pre.msg {
+  white-space: pre-wrap; word-break: break-word; background: var(--surface); border: 2px solid var(--line);
+  border-radius: 10px; padding: 12px; margin: 14px 0 0; font: 500 .95rem/1.5 var(--font-body);
+}
+
+/* Contact band */
+.contact { background: var(--hero); color: var(--on-hero); padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); }
+.contact h2 { color: #fff; }
+.rows { margin-top: 20px; display: grid; gap: 14px; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 0; border-top: 2px solid rgba(255,255,255,.25); }
+.row .k { flex: 0 0 100%; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
+.row .v { font: 800 1.35rem/1.2 var(--font-display); overflow-wrap: anywhere; user-select: all; }
+.row .v a { text-decoration: none; }
+.copy {
+  min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid #fff; background: transparent;
+  color: #fff; font: 700 .95rem var(--font-body); cursor: pointer;
+}
+.copy:hover { background: rgba(255,255,255,.14); }
+.foot { margin-top: 24px; font-size: .92rem; opacity: .9; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#booking">Skip to booking form</a>
+<div class="sr" id="live" role="status" aria-live="polite"></div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brand">
+      <svg viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 30 27 9l20 19" stroke="#fff" stroke-width="5"/>
+        <rect x="21" y="26" width="6" height="6" fill="#fff" stroke="none"/><rect x="29" y="26" width="6" height="6" fill="#fff" stroke="none"/>
+        <rect x="21" y="34" width="6" height="6" fill="#fff" stroke="none"/><rect x="29" y="34" width="6" height="6" fill="#fff" stroke="none"/>
+        <path d="M44 22 58 8" stroke="#ffd11a" stroke-width="5"/><path d="M52 6l7 7" stroke="#ffd11a" stroke-width="7"/>
+      </svg>
+      <h1>DIY<span>Helper</span></h1>
+    </div>
+    <p class="tag">Local. Reliable. Affordable.</p>
+    <p class="lead"><strong>Need an extra pair of hands?</strong> I'm here to support you with your DIY job and anything else useful. Tell me what needs doing and we'll sort the rest by message.</p>
+
+    <div class="actions">
+      <a class="btn btn-call" href="tel:07547912737" aria-label="Call 07547912737">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        Call 07547912737
+      </a>
+      <a class="btn btn-wa" id="waTop" href="https://wa.me/447547912737?text=Hello%20DIY%20Helper%2C%20I%20have%20a%20question%20about%20a%20job%20in%20Nottingham." target="_blank" rel="noopener" aria-label="WhatsApp 07547912737 (opens WhatsApp)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.3 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.700-1.300-2-2l.8-1-1-2z"/></svg>
+        WhatsApp 07547912737
+      </a>
+      <a class="btn btn-book" href="#booking">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
+        Request a booking
+      </a>
+    </div>
+    <p class="area-chip">Service area: <b>Nottingham</b></p>
+  </div>
+</header>
+
+<main id="main">
+  <section aria-labelledby="help-h">
+    <div class="wrap">
+      <h2 id="help-h">How I can help</h2>
+      <p class="sub">Tap a job to start your request.</p>
+      <ul class="tiles">
+        <li><button type="button" class="tile" data-job="Move furniture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg>Move furniture</button></li>
+        <li><button type="button" class="tile" data-job="Assemble furniture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.100-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/></svg>Assemble furniture</button></li>
+        <li><button type="button" class="tile" data-job="DIY projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 0 1 3 3v2H9l-1 6H5l1-6H3z"/><path d="M17 10h4M17 12.500h4"/></svg>Help with DIY projects</button></li>
+        <li><button type="button" class="tile" data-job="Painting/decorating assistance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="14" height="5" rx="1"/><path d="M18 5.500h2v5H11v3"/><rect x="9.500" y="13.500" width="3" height="7" rx="1"/></svg>Painting &amp; decorating assistance</button></li>
+        <li><button type="button" class="tile" data-job="Put up shelves/pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="10" rx="1"/><path d="M3 17h18M6 17v3M18 17v3"/></svg>Put up shelves &amp; pictures</button></li>
+        <li><button type="button" class="tile" data-job="Garden jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13l-2 7H7z"/><path d="M16 8l5-2M10 15l-2 5"/><circle cx="17" cy="18" r="2"/></svg>Garden jobs</button></li>
+        <li><button type="button" class="tile" data-job="Small repairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 9 4 16l4 4 7-7"/></svg>Small repairs</button></li>
+        <li><button type="button" class="tile" data-job="Other"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>And much more</button></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="booking" aria-labelledby="book-h" style="padding-top:8px">
+    <div class="wrap">
+      <h2 id="book-h">Request a booking</h2>
+      <p class="sub">Fill this in and WhatsApp opens with your details ready to send.</p>
+
+      <p class="notice"><b>Please message to confirm availability and agree the price before any work starts.</b> Sending this form is a request only. Nothing is booked until we have agreed it by message.</p>
+      <p class="fine" style="margin-top:12px"><b>Deposits:</b> I may ask for a deposit to secure a booking. If so, I will message you the amount and how to pay once the price is agreed. Please do not send any money before then.</p>
+
+      <form class="panel" id="form" novalidate aria-labelledby="book-h">
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-e">
+          <span class="err" id="name-e" hidden></span>
+        </div>
+        <div class="field">
+          <label for="postcode">Postcode</label>
+          <input id="postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. NG1 1AA" required aria-describedby="postcode-e postcode-h">
+          <span class="hint" id="postcode-h" aria-live="polite"></span>
+          <span class="err" id="postcode-e" hidden></span>
+        </div>
+        <div class="field">
+          <label for="jobtype">Job type</label>
+          <select id="jobtype" name="jobtype" required aria-describedby="jobtype-e">
+            <option value="">Choose a job type</option>
+            <option>Move furniture</option>
+            <option>Assemble furniture</option>
+            <option>DIY projects</option>
+            <option>Painting/decorating assistance</option>
+            <option>Put up shelves/pictures</option>
+            <option>Garden jobs</option>
+            <option>Small repairs</option>
+            <option>Other</option>
+          </select>
+          <span class="err" id="jobtype-e" hidden></span>
+        </div>
+        <div class="field">
+          <label for="details">Brief job description</label>
+          <textarea id="details" name="details" required aria-describedby="details-e details-h" placeholder="What needs doing? Mention anything useful, like the size of an item or how many rooms."></textarea>
+          <span class="err" id="details-e" hidden></span>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="date">Preferred date <span class="opt">(optional)</span></label>
+            <input id="date" name="date" type="date" aria-describedby="date-e">
+            <span class="err" id="date-e" hidden></span>
+          </div>
+          <div class="field">
+            <label for="time">Preferred time <span class="opt">(optional)</span></label>
+            <input id="time" name="time" type="time" step="900">
+          </div>
+        </div>
+        <p class="hint" id="slot-h" aria-live="polite" style="margin:-6px 0 18px"></p>
+        <button class="btn submit" type="submit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4.100A8 8 0 1 1 8.300 19z"/></svg>
+          Send request on WhatsApp
+        </button>
+        <p class="fine">This opens WhatsApp so you can check and send the message yourself. This page does not store or send your details.</p>
+      </form>
+
+      <div class="result" id="result" tabindex="-1" hidden>
+        <h3 id="result-h" tabindex="-1">Your request is ready to send</h3>
+        <p>WhatsApp should have opened with your details filled in. Press send there to message me. If it did not open, use the button below. Nothing is booked yet. I will message you to confirm availability and agree the price before any work starts.</p>
+        <a class="btn" id="waLink" href="https://wa.me/447547912737" target="_blank" rel="noopener">Open WhatsApp with my request</a>
+        <button type="button" class="btn btn-plain" id="copyMsg">Copy message instead</button>
+        <pre class="msg" id="preview"></pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="contact" id="contact">
+  <div class="wrap">
+    <h2>Get in touch</h2>
+    <div class="rows">
+      <div class="row">
+        <span class="k">Call or text</span>
+        <span class="v"><a href="tel:07547912737">07547 912737</a></span>
+        <button type="button" class="copy" data-copy="07547912737" aria-label="Copy phone number 07547912737">Copy</button>
+      </div>
+      <div class="row">
+        <span class="k">WhatsApp</span>
+        <span class="v"><a href="https://wa.me/447547912737" target="_blank" rel="noopener">07547 912737</a></span>
+      </div>
+      <div class="row">
+        <span class="k">Email</span>
+        <span class="v"><a href="mailto:kibsazen@gmail.com">kibsazen@gmail.com</a></span>
+        <button type="button" class="copy" data-copy="kibsazen@gmail.com" aria-label="Copy email address kibsazen@gmail.com">Copy</button>
+      </div>
+      <div class="row">
+        <span class="k">Service area</span>
+        <span class="v">Nottingham</span>
+      </div>
+    </div>
+    <p class="foot">Please message to confirm availability and agree the price before any work starts.</p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var WA = 'https://wa.me/447547912737';
+  var live = $('live');
+  function announce(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+
+  /* Copy helper with fallback */
+  function copyText(text, done) {
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand('copy'); document.body.removeChild(ta); done(ok);
+      } catch (e) { done(false); }
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { done(true); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+  function flash(btn, ok, label) {
+    var old = btn.getAttribute('data-label') || btn.textContent;
+    btn.setAttribute('data-label', old);
+    btn.textContent = ok ? 'Copied' : 'Select and copy';
+    announce(ok ? label + ' copied' : 'Could not copy. Select the text and copy it.');
+    setTimeout(function () { btn.textContent = old; }, 1800);
+  }
+  document.querySelectorAll('.copy').forEach(function (b) {
+    b.addEventListener('click', function () { copyText(b.getAttribute('data-copy'), function (ok) { flash(b, ok, 'Copied'); }); });
+  });
+
+  /* Tiles pre-fill the job type */
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.tile').forEach(function (t) {
+    t.addEventListener('click', function () {
+      $('jobtype').value = t.getAttribute('data-job');
+      clearErr('jobtype');
+      $('booking').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+      setTimeout(function () { ($('name').value ? $('details') : $('name')).focus({ preventScroll: true }); }, reduce ? 0 : 350);
+      announce('Job type set to ' + t.getAttribute('data-job'));
+    });
+  });
+
+  /* Dates */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var now = new Date();
+  var todayIso = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  $('date').min = todayIso;
+
+  /* Soft availability hint. Only a guide; everything is confirmed by message. */
+  var ANCHOR = Date.UTC(2026, 11, 28);
+  function span(t, a, b, c, d, e, f) { return t >= Date.UTC(a, b, c) && t <= Date.UTC(d, e, f); }
+  function dayInfo(iso) {
+    var p = iso.split('-').map(Number), t = Date.UTC(p[0], p[1] - 1, p[2]);
+    var dow = new Date(t).getUTCDay();
+    if (dow === 0 || dow === 6) return { kind: 'open' };
+    if (t < Date.UTC(2027, 0, 1) || t > Date.UTC(2028, 0, 2)) return null;
+    if (span(t, 2027, 7, 1, 2027, 7, 14) || span(t, 2027, 11, 23, 2028, 0, 2)) return { kind: 'open' };
+    var wk = Math.floor((t - ANCHOR) / (7 * 864e5));
+    return wk % 2 === 0 ? { kind: 'early', from: 240, to: 978 } : { kind: 'late', from: 785, to: 1440 };
+  }
+  function slotHint() {
+    var d = $('date').value, tm = $('time').value, out = '';
+    if (d) {
+      var info = dayInfo(d);
+      if (info && info.kind === 'early') {
+        out = 'Late afternoon and evening slots (from about 4:30pm) usually suit best on that day.';
+      } else if (info && info.kind === 'late') {
+        out = 'Mornings and around midday (up to about 1pm) usually suit best on that day.';
+      }
+      if (info && tm && info.from !== undefined) {
+        var m = tm.split(':'); var mins = Number(m[0]) * 60 + Number(m[1]);
+        if (mins >= info.from && mins <= info.to) {
+          out = 'I may be busy at that time. You can still send it and we will agree a better time.';
+        } else {
+          out = 'That time may work. We will confirm by message.';
+        }
+      }
+    }
+    $('slot-h').textContent = out;
+  }
+  $('date').addEventListener('input', slotHint); $('time').addEventListener('input', slotHint);
+
+  $('postcode').addEventListener('input', function () {
+    var v = this.value.trim().toUpperCase();
+    $('postcode-h').textContent = (v.length >= 2 && v.slice(0, 2) !== 'NG' && /^[A-Z]{1,2}\d/.test(v))
+      ? 'I work in Nottingham. If you are a little further out, send it anyway and I will let you know.' : '';
+  });
+
+  /* Validation */
+  function setErr(id, msg) {
+    var e = $(id + '-e'), f = $(id);
+    e.textContent = msg; e.hidden = false; f.setAttribute('aria-invalid', 'true');
+  }
+  function clearErr(id) {
+    var e = $(id + '-e'), f = $(id);
+    if (e) { e.textContent = ''; e.hidden = true; }
+    f.removeAttribute('aria-invalid');
+  }
+  ['name', 'postcode', 'jobtype', 'details', 'date'].forEach(function (id) {
+    $(id).addEventListener('input', function () { clearErr(id); });
+    $(id).addEventListener('change', function () { clearErr(id); });
+  });
+
+  function buildMessage(v) {
+    var when = 'Flexible, no preference';
+    if (v.date || v.time) {
+      var bits = [];
+      if (v.date) {
+        var p = v.date.split('-').map(Number);
+        bits.push(new Date(p[0], p[1] - 1, p[2]).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+      }
+      if (v.time) bits.push(v.time);
+      when = bits.join(' at ');
+    }
+    return [
+      'Hello DIY Helper, I would like to request a booking.',
+      '',
+      'Name: ' + v.name,
+      'Postcode: ' + v.postcode,
+      'Job type: ' + v.jobtype,
+      'Job description: ' + v.details,
+      'Preferred date/time: ' + when,
+      '',
+      'Please confirm availability and the price before any work starts. Thank you.'
+    ].join('\n');
+  }
+
+  $('form').addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var v = {
+      name: $('name').value.trim(), postcode: $('postcode').value.trim().toUpperCase(),
+      jobtype: $('jobtype').value, details: $('details').value.trim(),
+      date: $('date').value, time: $('time').value
+    };
+    ['name', 'postcode', 'jobtype', 'details', 'date'].forEach(clearErr);
+    var first = null;
+    function bad(id, msg) { setErr(id, msg); if (!first) first = id; }
+    if (!v.name) bad('name', 'Please enter your name.');
+    if (!/^[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}$/.test(v.postcode)) bad('postcode', 'Please enter a full UK postcode, for example NG1 1AA.');
+    if (!v.jobtype) bad('jobtype', 'Please choose a job type.');
+    if (v.details.length < 5) bad('details', 'Please add a short description of the job.');
+    if (v.date && v.date < todayIso) bad('date', 'Please choose today or a later date.');
+    if (first) { $(first).focus(); announce('Please fix the highlighted fields.'); return; }
+
+    var msg = buildMessage(v);
+    var url = WA + '?text=' + encodeURIComponent(msg);
+    $('waLink').href = url;
+    $('preview').textContent = msg;
+    $('result').hidden = false;
+    try { window.open(url, '_blank', 'noopener'); } catch (e) { /* the button below still works */ }
+    $('result-h').focus();
+    $('result').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
+    $('copyMsg').onclick = function () { var b = this; copyText(msg, function (ok) { flash(b, ok, 'Message'); }); };
+  });
+})();
+</script>
+
+</body>
+</html>

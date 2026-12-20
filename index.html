@@ -2,31 +2,31 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DIY Helper Nottingham</title>
-<meta name="claude:search" content="Mobile booking and contact page for DIY Helper, a local DIY helper service in Nottingham. Visitors can call, WhatsApp, or fill in a short form that opens WhatsApp with their job details ready to send. Navy, yellow and white design matching a printed flyer. Similar to a handyman or odd-job contact page.">
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Responsive website for DIY Helper, a local DIY helper service in Nottingham. Has a menu, services, how it works, a booking form that opens WhatsApp with the details filled in, payment and deposit information, an about section and contact buttons for call, WhatsApp and email. Navy, yellow and white to match a printed flyer. Similar to a handyman or odd-job business site.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:ital,wght@0,700;0,800;1,800;1,900&display=swap">
 <style>
 body{margin:0}
-/* Layout concept: navy hero with three big actions, service tiles that pre-fill the form, one clear form, navy contact band at the bottom like the flyer. */
+/* Layout concept: sticky navy header with menu, grid-paper hero with illustration, alternating light sections, sticky booking aside on desktop, call dock on phones. */
 :root {
+  color-scheme: light;
   --font-display: 'Montserrat', system-ui, 'Segoe UI', Arial, sans-serif;
   --font-body: 'Inter', system-ui, 'Segoe UI', Arial, sans-serif;
   --bg: #ffffff;
-  --surface: #f1f5fd;
+  --surface: #f0f4fc;
   --ink: #0b1a44;
   --muted: #42507a;
   --head: #0e2466;
-  --line: #b4c0e0;
-  --tile-line: #0e2466;
+  --line: #b9c5e3;
+  --navy: #0e2466;
+  --navy-deep: #091a4d;
+  --accent: #ffd11a;
+  --accent-ink: #0b1a44;
+  --ico-bg: #0e2466;
   --field: #ffffff;
   --btn: #0e2466;
   --btn-ink: #ffffff;
-  --accent: #ffd11a;
-  --accent-ink: #0b1a44;
-  --hero: #0e2466;
-  --on-hero: #ffffff;
   --focus: #0e2466;
   --err: #b3261e;
   --note-bg: #fff6cc;
@@ -34,293 +34,526 @@ body{margin:0}
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #081030; --surface: #101c4c; --ink: #f2f5ff; --muted: #b4c0e4; --head: #ffffff;
-    --line: #2c3c80; --tile-line: #4a5fb0; --field: #0b1640; --btn: #ffd11a; --btn-ink: #0b1a44;
-    --focus: #ffd11a; --err: #ff8a80; --note-bg: #2a2a12; --note-line: #ffd11a;
+    --bg: #070e2b; --surface: #0e1a4a; --ink: #f2f5ff; --muted: #b4c0e4; --head: #ffffff;
+    --line: #2a3a7e; --ico-bg: #1a34a0; --field: #0a1440; --btn: #ffd11a; --btn-ink: #0b1a44;
+    --focus: #ffd11a; --err: #ff8a80; --note-bg: #2a2a12; --note-line: #ffd11a; --navy-deep: #060f35;
     color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #081030; --surface: #101c4c; --ink: #f2f5ff; --muted: #b4c0e4; --head: #ffffff;
-  --line: #2c3c80; --tile-line: #4a5fb0; --field: #0b1640; --btn: #ffd11a; --btn-ink: #0b1a44;
-  --focus: #ffd11a; --err: #ff8a80; --note-bg: #2a2a12; --note-line: #ffd11a;
+  --bg: #070e2b; --surface: #0e1a4a; --ink: #f2f5ff; --muted: #b4c0e4; --head: #ffffff;
+  --line: #2a3a7e; --ico-bg: #1a34a0; --field: #0a1440; --btn: #ffd11a; --btn-ink: #0b1a44;
+  --focus: #ffd11a; --err: #ff8a80; --note-bg: #2a2a12; --note-line: #ffd11a; --navy-deep: #060f35;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; }
 body {
-  background: var(--bg); color: var(--ink);
-  font-family: var(--font-body); font-size: 17px; line-height: 1.55;
+  background: var(--bg); color: var(--ink); font: 400 17px/1.6 var(--font-body);
 }
-h1, h2, h3 { font-family: var(--font-display); margin: 0; text-wrap: balance; }
+@media (max-width: 699px) { body { padding-bottom: calc(78px + env(safe-area-inset-bottom, 0px)); } }
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--navy); z-index: 60;
+}
+h1, h2, h3 { font-family: var(--font-display); margin: 0; line-height: 1.1; text-wrap: balance; }
 p { margin: 0; }
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.hero :focus-visible, .contact :focus-visible { outline-color: var(--accent); }
+.on-navy :focus-visible { outline-color: var(--accent); }
 .wrap {
-  max-width: 760px; margin-inline: auto;
+  max-width: 1120px; margin-inline: auto;
   padding-left: max(16px, env(safe-area-inset-left, 0px));
   padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
+.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip {
-  position: absolute; left: 8px; top: -60px; background: var(--accent); color: var(--accent-ink);
-  padding: 10px 14px; border-radius: 8px; font-weight: 700; z-index: 20;
+  position: absolute; left: 8px; top: -80px; z-index: 100; background: var(--accent); color: var(--accent-ink);
+  padding: 10px 14px; border-radius: 8px; font-weight: 700;
 }
 .skip:focus { top: calc(8px + env(safe-area-inset-top, 0px)); }
 
-/* Hero */
-.hero {
-  background: var(--hero); color: var(--on-hero);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-  padding-top: calc(env(safe-area-inset-top, 0px) + 28px);
-  padding-bottom: 32px;
+/* Header and menu */
+.site-header {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--navy); color: #fff; border-bottom: 3px solid var(--accent);
 }
-.brand { display: flex; align-items: center; gap: 14px; }
-.brand svg { width: 64px; height: 56px; flex: none; }
-h1 {
-  font-style: italic; font-weight: 900; line-height: .92; letter-spacing: -0.02em;
-  font-size: clamp(3rem, 14vw, 5rem); color: #fff;
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 66px; }
+.logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 italic 1.4rem/1 var(--font-display); }
+.logo svg { width: 42px; height: 38px; }
+.logo b { color: var(--accent); font-weight: 900; }
+.menu-btn {
+  width: 48px; height: 48px; border: 2px solid #fff; border-radius: 12px; background: transparent; color: #fff;
+  display: grid; place-content: center; gap: 5px; cursor: pointer;
 }
-h1 span { color: var(--accent); display: block; }
-.tag {
-  display: inline-block; margin: 22px 0 0; background: var(--accent); color: var(--accent-ink);
-  font-family: var(--font-display); font-style: italic; font-weight: 800;
-  font-size: clamp(1.05rem, 4.6vw, 1.4rem); padding: 8px 18px; border-radius: 6px;
-  transform: rotate(-2deg);
+.menu-btn span { display: block; width: 22px; height: 3px; border-radius: 2px; background: currentColor; transition: transform .2s, opacity .2s; }
+.menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-btn[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+.menu-btn[aria-expanded="true"] span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+.nav a { color: #fff; text-decoration: none; font-weight: 600; }
+.nav a[aria-current="true"] { color: var(--accent); }
+.nav .cta { background: var(--accent); color: var(--accent-ink); font-weight: 800; border-radius: 10px; text-align: center; }
+@media (max-width: 899px) {
+  .nav {
+    display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column;
+    background: var(--navy-deep); border-bottom: 3px solid var(--accent);
+    padding: 8px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px));
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 15px 4px; font-size: 1.15rem; border-bottom: 1px solid rgba(255,255,255,.16); }
+  .nav .cta { margin-top: 14px; padding: 15px; border-bottom: 0; }
 }
-.lead { margin-top: 22px; font-size: 1.15rem; max-width: 34em; }
-.lead strong { font-family: var(--font-display); font-style: italic; font-weight: 800; color: var(--accent); }
-.actions { display: grid; gap: 12px; margin-top: 26px; }
+@media (min-width: 900px) {
+  .menu-btn { display: none; }
+  .nav { display: flex; align-items: center; gap: 4px; }
+  .nav a { padding: 10px 14px; border-radius: 10px; font-size: .98rem; }
+  .nav a:hover { background: rgba(255,255,255,.12); }
+  .nav .cta { margin-left: 8px; padding: 11px 18px; }
+  .nav .cta:hover { background: #fff; }
+}
+
+/* Buttons */
 .btn {
-  display: flex; align-items: center; justify-content: center; gap: 12px;
-  min-height: 56px; padding: 12px 20px; border-radius: 12px; border: 3px solid transparent;
-  font: 800 1.1rem/1.2 var(--font-display); text-decoration: none; text-align: center; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 12px 22px;
+  border-radius: 12px; border: 3px solid transparent; font: 800 1.08rem/1.2 var(--font-display);
+  text-decoration: none; text-align: center; cursor: pointer;
 }
-.btn svg { width: 26px; height: 26px; flex: none; }
+.btn .i { width: 24px; height: 24px; }
 .btn-call { background: var(--accent); color: var(--accent-ink); }
 .btn-wa { background: #fff; color: #0e2466; }
 .btn-book { background: transparent; color: #fff; border-color: #fff; }
-.btn:hover { filter: brightness(.95); }
-.btn-book:hover { background: rgba(255,255,255,.12); filter: none; }
-.area-chip { margin-top: 20px; font-weight: 600; }
-.area-chip b { color: var(--accent); }
+.btn-solid { background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.btn-plain { background: transparent; color: var(--ink); border-color: var(--ink); }
+.btn:hover { filter: brightness(.94); }
+.btn-book:hover { background: rgba(255,255,255,.14); filter: none; }
+
+/* Hero */
+.hero {
+  background-color: var(--navy); color: #fff; overflow: hidden;
+  background-image: linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
+  background-size: 38px 38px;
+}
+.hero .wrap { display: grid; gap: 32px; align-items: center; padding-block: 36px 44px; }
+@media (min-width: 900px) { .hero .wrap { grid-template-columns: 1.1fr .9fr; gap: 56px; padding-block: 76px 84px; } }
+.chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border-radius: 999px; border: 2px solid rgba(255,255,255,.5); font-weight: 700; font-size: .95rem; }
+.chip .i { color: var(--accent); }
+h1 { margin-top: 18px; font-style: italic; font-weight: 900; line-height: .9; letter-spacing: -.02em; font-size: clamp(3.4rem, 13vw, 6.8rem); }
+h1 span { display: block; color: var(--accent); }
+.tag {
+  display: inline-block; margin-top: 24px; background: var(--accent); color: var(--accent-ink); border-radius: 6px;
+  padding: 8px 18px; font: 800 italic clamp(1.05rem, 4.4vw, 1.5rem)/1.2 var(--font-display); transform: rotate(-2deg);
+}
+.lead { margin-top: 24px; font-size: clamp(1.1rem, 3.6vw, 1.35rem); max-width: 30em; }
+.lead b { color: var(--accent); font-family: var(--font-display); font-style: italic; font-weight: 800; }
+.actions { display: grid; gap: 12px; margin-top: 28px; }
+@media (min-width: 640px) { .actions { display: flex; flex-wrap: wrap; } .actions .btn { white-space: nowrap; } }
+.hero-note { margin-top: 18px; font-size: .98rem; opacity: .92; max-width: 34em; }
+.stage { display: none; position: relative; width: 100%; max-width: 470px; margin-inline: auto; aspect-ratio: 1; }
+@media (min-width: 900px) { .stage { display: block; } }
+.stage > svg { width: 100%; height: 100%; display: block; border-radius: 36px; box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.float {
+  position: absolute; background: #fff; color: #0b1a44; border-radius: 14px; padding: 12px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,.28); font-weight: 600; font-size: .95rem; line-height: 1.3;
+}
+.float b { display: block; font: 800 1.05rem var(--font-display); }
+.float small { display: block; font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: #42507a; font-weight: 700; }
+.float.a { left: -22px; bottom: 34px; }
+.float.b { right: -14px; top: 30px; }
 
 /* Sections */
-section { padding-block: 40px; }
-h2 { font-size: clamp(1.6rem, 6vw, 2.1rem); font-weight: 800; font-style: italic; color: var(--head); }
-.sub { color: var(--muted); margin-top: 8px; }
-.tiles { list-style: none; padding: 0; margin: 22px 0 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.tile {
-  width: 100%; height: 100%; min-height: 104px; display: flex; flex-direction: column; align-items: center;
-  justify-content: center; gap: 8px; padding: 12px 8px; text-align: center;
-  background: var(--surface); color: var(--ink); border: 2px solid var(--tile-line); border-radius: 14px;
-  font: 700 .95rem/1.25 var(--font-body); cursor: pointer;
-}
-.tile svg { width: 34px; height: 34px; color: var(--head); fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.tile:hover { border-color: var(--accent); background: var(--bg); box-shadow: 0 0 0 2px var(--accent); }
-@media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, 1fr); } .actions { grid-template-columns: repeat(3, 1fr); } }
+.sec { padding-block: 64px; scroll-margin-top: 82px; }
+.sec.alt { background: var(--surface); }
+.eyebrow { font: 700 .85rem/1 var(--font-body); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+h2 { font-size: clamp(2rem, 5.4vw, 3.1rem); font-weight: 900; font-style: italic; color: var(--head); letter-spacing: -.01em; }
+.sub { color: var(--muted); margin-top: 12px; max-width: 40rem; font-size: 1.05rem; }
+ul.reset, ol.reset { list-style: none; padding: 0; margin: 0; }
 
-.notice {
-  background: var(--note-bg); border: 2px solid var(--note-line); border-radius: 12px;
-  padding: 14px 16px; margin-top: 22px; font-weight: 500;
+.svc-grid { display: grid; gap: 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 34px; }
+@media (min-width: 900px) { .svc-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; } }
+.svc {
+  width: 100%; height: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; text-align: left;
+  padding: 18px 16px; background: var(--surface); color: var(--ink); border: 2px solid var(--line); border-radius: 18px;
+  font: 700 1rem/1.25 var(--font-body); cursor: pointer; transition: transform .15s, border-color .15s, box-shadow .15s;
 }
-.notice b { font-weight: 800; }
+.svc .ico { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 14px; background: var(--ico-bg); color: var(--accent); font-size: 30px; }
+.svc small { margin-top: auto; display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 600; font-size: .85rem; }
+.svc:hover { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+@media (min-width: 900px) { .svc { padding: 24px 20px; font-size: 1.1rem; } }
 
-/* Form */
-.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 20px 16px; margin-top: 22px; }
+.steps { display: grid; gap: 16px; margin-top: 34px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .steps { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .steps { grid-template-columns: repeat(4, 1fr); } }
+.card { background: var(--bg); border: 2px solid var(--line); border-radius: 18px; padding: 24px 22px; min-width: 0; }
+.alt .card { background: var(--bg); }
+.card h3 { font-size: 1.2rem; font-weight: 800; color: var(--head); margin-bottom: 8px; }
+.card p { color: var(--muted); }
+.num { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 900 1.25rem var(--font-display); margin-bottom: 16px; }
+.card .ico2 { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 14px; background: var(--ico-bg); color: var(--accent); font-size: 26px; margin-bottom: 16px; }
+
+.book-grid { display: grid; gap: 24px; margin-top: 32px; }
+@media (min-width: 960px) {
+  .book-grid { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: start; gap: 32px; }
+  .aside { position: sticky; top: calc(92px + env(safe-area-inset-top, 0px)); }
+}
+.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 20px; padding: 22px 18px; }
+@media (min-width: 640px) { .panel { padding: 30px 28px; } }
 .field { display: grid; gap: 6px; margin-bottom: 18px; min-width: 0; }
-label, .lbl { font-weight: 700; }
+label { font-weight: 700; }
 .opt { font-weight: 500; color: var(--muted); }
 input, select, textarea {
-  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 10px;
-  border: 2px solid var(--muted); background: var(--field); color: var(--ink);
-  font: 500 1rem/1.4 var(--font-body);
+  width: 100%; min-height: 52px; padding: 12px 14px; border-radius: 10px; border: 2px solid var(--muted);
+  background: var(--field); color: var(--ink); font: 500 1rem/1.4 var(--font-body);
 }
-textarea { min-height: 120px; resize: vertical; }
+textarea { min-height: 130px; resize: vertical; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border-color: var(--err); }
 .err { color: var(--err); font-weight: 700; font-size: .95rem; }
 .hint { color: var(--muted); font-size: .95rem; }
-.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px; }
-.submit { width: 100%; background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0 16px; }
+.submit { width: 100%; }
 .fine { color: var(--muted); font-size: .92rem; margin-top: 12px; }
-.result { margin-top: 22px; border: 3px solid var(--head); border-radius: 16px; padding: 18px 16px; background: var(--bg); }
-.result h3 { font-size: 1.25rem; font-style: italic; color: var(--head); margin-bottom: 8px; }
-.result .btn { margin-top: 14px; background: var(--btn); color: var(--btn-ink); border-color: var(--btn); }
-.result .btn-plain { background: transparent; color: var(--ink); border-color: var(--ink); }
-pre.msg {
-  white-space: pre-wrap; word-break: break-word; background: var(--surface); border: 2px solid var(--line);
-  border-radius: 10px; padding: 12px; margin: 14px 0 0; font: 500 .95rem/1.5 var(--font-body);
-}
+.notice { background: var(--note-bg); border: 2px solid var(--note-line); border-radius: 14px; padding: 14px 16px; font-weight: 500; }
+.notice b { font-weight: 800; }
+.result { margin-top: 22px; border: 3px solid var(--head); border-radius: 18px; padding: 20px 18px; background: var(--bg); }
+.result h3 { font-size: 1.3rem; font-style: italic; color: var(--head); margin-bottom: 8px; }
+.result .btn { margin: 14px 10px 0 0; }
+pre.msg { white-space: pre-wrap; word-break: break-word; background: var(--surface); border: 2px solid var(--line); border-radius: 10px; padding: 12px; margin: 16px 0 0; font: 500 .95rem/1.5 var(--font-body); }
 
-/* Contact band */
-.contact { background: var(--hero); color: var(--on-hero); padding-block: 40px calc(40px + env(safe-area-inset-bottom, 0px)); }
+.aside { background: var(--navy); color: #fff; border-radius: 20px; padding: 26px 22px; }
+.aside h3 { font-size: 1.35rem; font-weight: 800; font-style: italic; }
+.aside ul { margin: 16px 0 0; display: grid; gap: 12px; }
+.aside li { display: flex; gap: 10px; }
+.aside li .i { color: var(--accent); margin-top: 4px; width: 20px; height: 20px; }
+.aside .btns { display: grid; gap: 10px; margin-top: 22px; }
+.aside .btn { min-height: 52px; font-size: 1rem; }
+
+.cards3 { display: grid; gap: 16px; margin-top: 34px; grid-template-columns: 1fr; }
+@media (min-width: 760px) { .cards3 { grid-template-columns: repeat(3, 1fr); } }
+.warn { margin-top: 20px; }
+
+.about-grid { display: grid; gap: 32px; margin-top: 8px; }
+@media (min-width: 900px) { .about-grid { grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; } }
+.promise { display: grid; gap: 14px; margin-top: 28px; }
+.promise li { display: flex; gap: 16px; align-items: flex-start; border-left: 6px solid var(--accent); background: var(--surface); border-radius: 0 14px 14px 0; padding: 14px 18px; }
+.promise b { display: block; font: 800 italic 1.2rem var(--font-display); color: var(--head); }
+.promise span { color: var(--muted); }
+.area-card { background: var(--navy); color: #fff; border-radius: 24px; padding: 32px 26px 0; overflow: hidden; }
+.area-card small { display: block; letter-spacing: .12em; text-transform: uppercase; font-weight: 700; color: var(--accent); }
+.area-card strong { display: block; margin-top: 6px; font: 900 italic clamp(2.2rem, 7vw, 3.4rem)/1 var(--font-display); }
+.area-card p { margin-top: 12px; max-width: 24em; opacity: .95; }
+.area-card svg { display: block; width: calc(100% + 52px); margin: 26px -26px 0; height: auto; color: var(--accent); }
+
+.contact { background: var(--navy); color: #fff; padding-block: 64px 40px; scroll-margin-top: 82px; }
 .contact h2 { color: #fff; }
-.rows { margin-top: 20px; display: grid; gap: 14px; }
-.row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 14px 0; border-top: 2px solid rgba(255,255,255,.25); }
-.row .k { flex: 0 0 100%; font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); font-weight: 700; }
-.row .v { font: 800 1.35rem/1.2 var(--font-display); overflow-wrap: anywhere; user-select: all; }
-.row .v a { text-decoration: none; }
-.copy {
-  min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid #fff; background: transparent;
-  color: #fff; font: 700 .95rem var(--font-body); cursor: pointer;
+.contact .sub { color: rgba(255,255,255,.88); }
+.c-grid { display: grid; gap: 14px; margin-top: 34px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .c-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
+.c-card { border: 2px solid rgba(255,255,255,.3); border-radius: 18px; padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.c-card .k { display: flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 700; font-size: .85rem; letter-spacing: .1em; text-transform: uppercase; }
+.c-card .v { font: 800 1.3rem/1.25 var(--font-display); overflow-wrap: anywhere; user-select: all; }
+.c-card .v a { text-decoration: none; }
+.c-card .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.copy, .mini {
+  min-height: 44px; padding: 8px 16px; border-radius: 10px; border: 2px solid #fff; background: transparent; color: #fff;
+  font: 700 .95rem var(--font-body); cursor: pointer; text-decoration: none; display: inline-flex; align-items: center;
 }
-.copy:hover { background: rgba(255,255,255,.14); }
-.foot { margin-top: 24px; font-size: .92rem; opacity: .9; }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+.copy:hover, .mini:hover { background: rgba(255,255,255,.15); }
+.foot { margin-top: 40px; padding-top: 20px; border-top: 2px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: .95rem; }
+.foot a { font-weight: 700; }
+
+.dock {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; display: flex; gap: 10px; background: var(--navy);
+  border-top: 3px solid var(--accent);
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+}
+.dock a { flex: 1; min-height: 50px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 12px; border: 3px solid transparent; font: 800 .98rem var(--font-display); text-decoration: none; }
+.dock .i { width: 20px; height: 20px; }
+@media (min-width: 700px) { .dock { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="i-sofa" viewBox="0 0 24 24"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+  <symbol id="i-drill" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 0 1 3 3v2H9l-1 6H5l1-6H3z"/><path d="M17 10h4M17 12.5h4"/></symbol>
+  <symbol id="i-roller" viewBox="0 0 24 24"><rect x="4" y="3" width="14" height="5" rx="1"/><path d="M18 5.5h2v5H11v3"/><rect x="9.5" y="13.5" width="3" height="7" rx="1"/></symbol>
+  <symbol id="i-shelf" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="10" rx="1"/><path d="M3 17h18M6 17v3M18 17v3"/></symbol>
+  <symbol id="i-barrow" viewBox="0 0 24 24"><path d="M3 8h13l-2 7H7z"/><path d="M16 8l5-2M10 15l-2 5"/><circle cx="17" cy="18" r="2"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 9 4 16l4 4 7-7"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.3 19z"/><path d="M9.5 9c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 .8c-.8-.4-1.5-1.1-1.9-1.9l.8-1-1-2z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/></symbol>
+  <symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 0 0-5.5 1.5c0 2.5 5 1.500 5 4A3 3 0 0 1 9 16"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+</svg>
+
 <a class="skip" href="#booking">Skip to booking form</a>
 <div class="sr" id="live" role="status" aria-live="polite"></div>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="brand">
+<header class="site-header on-navy">
+  <div class="wrap bar">
+    <a class="logo" href="#home" aria-label="DIY Helper, back to top">
       <svg viewBox="0 0 64 56" aria-hidden="true" fill="none" stroke-linecap="round" stroke-linejoin="round">
         <path d="M5 30 27 9l20 19" stroke="#fff" stroke-width="5"/>
         <rect x="21" y="26" width="6" height="6" fill="#fff" stroke="none"/><rect x="29" y="26" width="6" height="6" fill="#fff" stroke="none"/>
         <rect x="21" y="34" width="6" height="6" fill="#fff" stroke="none"/><rect x="29" y="34" width="6" height="6" fill="#fff" stroke="none"/>
         <path d="M44 22 58 8" stroke="#ffd11a" stroke-width="5"/><path d="M52 6l7 7" stroke="#ffd11a" stroke-width="7"/>
       </svg>
-      <h1>DIY<span>Helper</span></h1>
-    </div>
-    <p class="tag">Local. Reliable. Affordable.</p>
-    <p class="lead"><strong>Need an extra pair of hands?</strong> I'm here to support you with your DIY job and anything else useful. Tell me what needs doing and we'll sort the rest by message.</p>
-
-    <div class="actions">
-      <a class="btn btn-call" href="tel:07547912737" aria-label="Call 07547912737">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
-        Call 07547912737
-      </a>
-      <a class="btn btn-wa" id="waTop" href="https://wa.me/447547912737?text=Hello%20DIY%20Helper%2C%20I%20have%20a%20question%20about%20a%20job%20in%20Nottingham." target="_blank" rel="noopener" aria-label="WhatsApp 07547912737 (opens WhatsApp)">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.2-4.1A8 8 0 1 1 8.3 19z"/><path d="M9 9c0 3 3 6 6 6l1-1.5-2-1-1 .8c-.8-.4-1.700-1.300-2-2l.8-1-1-2z"/></svg>
-        WhatsApp 07547912737
-      </a>
-      <a class="btn btn-book" href="#booking">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg>
-        Request a booking
-      </a>
-    </div>
-    <p class="area-chip">Service area: <b>Nottingham</b></p>
+      <span>DIY <b>Helper</b></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav" id="menu" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#how">How it works</a>
+      <a href="#payment">Payment</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a class="cta" href="#booking">Book now</a>
+    </nav>
   </div>
 </header>
 
 <main id="main">
-  <section aria-labelledby="help-h">
+  <section class="hero on-navy" id="home" style="scroll-margin-top:70px">
     <div class="wrap">
-      <h2 id="help-h">How I can help</h2>
-      <p class="sub">Tap a job to start your request.</p>
-      <ul class="tiles">
-        <li><button type="button" class="tile" data-job="Move furniture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11V8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3"/><path d="M2 13a2 2 0 0 1 4 0v2h12v-2a2 2 0 0 1 4 0v5H2z"/><path d="M5 18v2M19 18v2"/></svg>Move furniture</button></li>
-        <li><button type="button" class="tile" data-job="Assemble furniture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.100-5.400l-2.600 2.600-2.400-.6-.6-2.400z"/></svg>Assemble furniture</button></li>
-        <li><button type="button" class="tile" data-job="DIY projects"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h11a3 3 0 0 1 3 3v2H9l-1 6H5l1-6H3z"/><path d="M17 10h4M17 12.500h4"/></svg>Help with DIY projects</button></li>
-        <li><button type="button" class="tile" data-job="Painting/decorating assistance"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="14" height="5" rx="1"/><path d="M18 5.500h2v5H11v3"/><rect x="9.500" y="13.500" width="3" height="7" rx="1"/></svg>Painting &amp; decorating assistance</button></li>
-        <li><button type="button" class="tile" data-job="Put up shelves/pictures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="10" rx="1"/><path d="M3 17h18M6 17v3M18 17v3"/></svg>Put up shelves &amp; pictures</button></li>
-        <li><button type="button" class="tile" data-job="Garden jobs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h13l-2 7H7z"/><path d="M16 8l5-2M10 15l-2 5"/><circle cx="17" cy="18" r="2"/></svg>Garden jobs</button></li>
-        <li><button type="button" class="tile" data-job="Small repairs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4l6 6-3 3-6-6z"/><path d="M11 9 4 16l4 4 7-7"/></svg>Small repairs</button></li>
-        <li><button type="button" class="tile" data-job="Other"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>And much more</button></li>
+      <div>
+        <span class="chip"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Serving Nottingham</span>
+        <h1>DIY<span>Helper</span></h1>
+        <p class="tag">Local. Reliable. Affordable.</p>
+        <p class="lead"><b>Need an extra pair of hands?</b> I'm here to support you with your DIY job and anything else useful.</p>
+        <div class="actions">
+          <a class="btn btn-call" href="tel:07547912737" aria-label="Call 07547912737"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call 07547912737</a>
+          <a class="btn btn-wa" href="https://wa.me/447547912737?text=Hello%20DIY%20Helper%2C%20I%20have%20a%20question%20about%20a%20job%20in%20Nottingham." target="_blank" rel="noopener" aria-label="WhatsApp 07547912737 (opens WhatsApp)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp 07547912737</a>
+          <a class="btn btn-book" href="#booking"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Request a booking</a>
+        </div>
+        <p class="hero-note">Please message to confirm availability and agree the price before any work starts.</p>
+      </div>
+      <div class="stage" aria-hidden="true">
+        <svg viewBox="0 0 400 400">
+          <rect width="400" height="400" fill="#ffd11a"/>
+          <g fill="none" stroke="#0e2466" stroke-opacity=".12" stroke-width="2">
+            <path d="M0 100h400M0 200h400M0 300h400M100 0v400M200 0v400M300 0v400"/>
+          </g>
+          <ellipse cx="200" cy="332" rx="150" ry="14" fill="#0e2466" fill-opacity=".18"/>
+          <rect x="248" y="112" width="26" height="52" fill="#0e2466"/>
+          <polygon points="84,206 200,108 316,206" fill="#0e2466" stroke="#0e2466" stroke-width="10" stroke-linejoin="round"/>
+          <rect x="112" y="200" width="176" height="130" fill="#0e2466"/>
+          <circle cx="200" cy="168" r="14" fill="#ffd11a"/>
+          <g fill="#ffd11a"><rect x="130" y="226" width="38" height="38"/><rect x="232" y="226" width="38" height="38"/><rect x="178" y="262" width="44" height="68"/></g>
+          <g stroke="#0e2466" stroke-width="3"><path d="M149 226v38M130 245h38M251 226v38M232 245h38"/></g>
+          <g transform="translate(318 292) rotate(38)">
+            <rect x="-9" y="-70" width="18" height="150" rx="7" fill="#fff" stroke="#0e2466" stroke-width="5"/>
+            <rect x="-40" y="-92" width="80" height="32" rx="8" fill="#fff" stroke="#0e2466" stroke-width="5"/>
+          </g>
+        </svg>
+        <div class="float b"><small>Call or text</small><b>07547 912737</b></div>
+        <div class="float a"><small>Service area</small><b>Nottingham</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services" aria-labelledby="services-h">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h2 id="services-h">How I can help</h2>
+      <p class="sub">Tap a job to start your request. Not on the list? Choose "And much more" and tell me what you need.</p>
+      <ul class="reset svc-grid">
+        <li><button type="button" class="svc" data-job="Move furniture"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-sofa"/></svg></span>Move furniture<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="Assemble furniture"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-wrench"/></svg></span>Assemble furniture<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="DIY projects"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-drill"/></svg></span>Help with DIY projects<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="Painting/decorating assistance"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-roller"/></svg></span>Painting &amp; decorating assistance<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="Put up shelves/pictures"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-shelf"/></svg></span>Put up shelves &amp; pictures<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="Garden jobs"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-barrow"/></svg></span>Garden jobs<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="Small repairs"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-hammer"/></svg></span>Small repairs<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
+        <li><button type="button" class="svc" data-job="Other"><span class="ico"><svg class="i" aria-hidden="true"><use href="#i-plus"/></svg></span>And much more<small>Request this <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></small></button></li>
       </ul>
     </div>
   </section>
 
-  <section id="booking" aria-labelledby="book-h" style="padding-top:8px">
+  <section class="sec alt" id="how" aria-labelledby="how-h">
     <div class="wrap">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Four simple steps</h2>
+      <p class="sub">Nothing is booked until we have agreed it by message.</p>
+      <ol class="reset steps">
+        <li class="card"><div class="num" aria-hidden="true">1</div><h3>Send your request</h3><p>Fill in the form or message me on WhatsApp with what needs doing.</p></li>
+        <li class="card"><div class="num" aria-hidden="true">2</div><h3>We confirm by message</h3><p>I confirm availability and we agree the price before any work starts.</p></li>
+        <li class="card"><div class="num" aria-hidden="true">3</div><h3>Deposit, if asked</h3><p>For some bookings I may ask for a deposit. I message you the details once the price is agreed.</p></li>
+        <li class="card"><div class="num" aria-hidden="true">4</div><h3>Job done together</h3><p>We get your DIY job done together.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec" id="booking" aria-labelledby="book-h">
+    <div class="wrap">
+      <p class="eyebrow">Book</p>
       <h2 id="book-h">Request a booking</h2>
       <p class="sub">Fill this in and WhatsApp opens with your details ready to send.</p>
+      <div class="book-grid">
+        <div>
+          <form class="panel" id="form" novalidate aria-labelledby="book-h">
+            <div class="two">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-e">
+                <span class="err" id="name-e" hidden></span>
+              </div>
+              <div class="field">
+                <label for="postcode">Postcode</label>
+                <input id="postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. NG1 1AA" required aria-describedby="postcode-e postcode-h">
+                <span class="hint" id="postcode-h" aria-live="polite"></span>
+                <span class="err" id="postcode-e" hidden></span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="jobtype">Job type</label>
+              <select id="jobtype" name="jobtype" required aria-describedby="jobtype-e">
+                <option value="">Choose a job type</option>
+                <option>Move furniture</option>
+                <option>Assemble furniture</option>
+                <option>DIY projects</option>
+                <option>Painting/decorating assistance</option>
+                <option>Put up shelves/pictures</option>
+                <option>Garden jobs</option>
+                <option>Small repairs</option>
+                <option>Other</option>
+              </select>
+              <span class="err" id="jobtype-e" hidden></span>
+            </div>
+            <div class="field">
+              <label for="details">Brief job description</label>
+              <textarea id="details" name="details" required aria-describedby="details-e" placeholder="What needs doing? Mention anything useful, like the size of an item or how many rooms."></textarea>
+              <span class="err" id="details-e" hidden></span>
+            </div>
+            <div class="two">
+              <div class="field">
+                <label for="date">Preferred date <span class="opt">(optional)</span></label>
+                <input id="date" name="date" type="date" aria-describedby="date-e">
+                <span class="err" id="date-e" hidden></span>
+              </div>
+              <div class="field">
+                <label for="time">Preferred time <span class="opt">(optional)</span></label>
+                <input id="time" name="time" type="time" step="900">
+              </div>
+            </div>
+            <p class="hint" id="slot-h" aria-live="polite" style="margin:-6px 0 18px"></p>
+            <button class="btn btn-solid submit" type="submit"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Send request on WhatsApp</button>
+            <p class="fine">This opens WhatsApp so you can check and send the message yourself. This page does not store or send your details.</p>
+          </form>
 
-      <p class="notice"><b>Please message to confirm availability and agree the price before any work starts.</b> Sending this form is a request only. Nothing is booked until we have agreed it by message.</p>
-      <p class="fine" style="margin-top:12px"><b>Deposits:</b> I may ask for a deposit to secure a booking. If so, I will message you the amount and how to pay once the price is agreed. Please do not send any money before then.</p>
-
-      <form class="panel" id="form" novalidate aria-labelledby="book-h">
-        <div class="field">
-          <label for="name">Your name</label>
-          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-e">
-          <span class="err" id="name-e" hidden></span>
-        </div>
-        <div class="field">
-          <label for="postcode">Postcode</label>
-          <input id="postcode" name="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" placeholder="e.g. NG1 1AA" required aria-describedby="postcode-e postcode-h">
-          <span class="hint" id="postcode-h" aria-live="polite"></span>
-          <span class="err" id="postcode-e" hidden></span>
-        </div>
-        <div class="field">
-          <label for="jobtype">Job type</label>
-          <select id="jobtype" name="jobtype" required aria-describedby="jobtype-e">
-            <option value="">Choose a job type</option>
-            <option>Move furniture</option>
-            <option>Assemble furniture</option>
-            <option>DIY projects</option>
-            <option>Painting/decorating assistance</option>
-            <option>Put up shelves/pictures</option>
-            <option>Garden jobs</option>
-            <option>Small repairs</option>
-            <option>Other</option>
-          </select>
-          <span class="err" id="jobtype-e" hidden></span>
-        </div>
-        <div class="field">
-          <label for="details">Brief job description</label>
-          <textarea id="details" name="details" required aria-describedby="details-e details-h" placeholder="What needs doing? Mention anything useful, like the size of an item or how many rooms."></textarea>
-          <span class="err" id="details-e" hidden></span>
-        </div>
-        <div class="two">
-          <div class="field">
-            <label for="date">Preferred date <span class="opt">(optional)</span></label>
-            <input id="date" name="date" type="date" aria-describedby="date-e">
-            <span class="err" id="date-e" hidden></span>
+          <div class="result" id="result" tabindex="-1" hidden>
+            <h3 id="result-h" tabindex="-1">Your request is ready to send</h3>
+            <p>WhatsApp should have opened with your details filled in. Press send there to message me. If it did not open, use the button below. Nothing is booked yet. I will message you to confirm availability and agree the price before any work starts.</p>
+            <a class="btn btn-solid" id="waLink" href="https://wa.me/447547912737" target="_blank" rel="noopener">Open WhatsApp with my request</a>
+            <button type="button" class="btn btn-plain" id="copyMsg">Copy message instead</button>
+            <pre class="msg" id="preview"></pre>
           </div>
-          <div class="field">
-            <label for="time">Preferred time <span class="opt">(optional)</span></label>
-            <input id="time" name="time" type="time" step="900">
-          </div>
         </div>
-        <p class="hint" id="slot-h" aria-live="polite" style="margin:-6px 0 18px"></p>
-        <button class="btn submit" type="submit">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.200-4.100A8 8 0 1 1 8.300 19z"/></svg>
-          Send request on WhatsApp
-        </button>
-        <p class="fine">This opens WhatsApp so you can check and send the message yourself. This page does not store or send your details.</p>
-      </form>
 
-      <div class="result" id="result" tabindex="-1" hidden>
-        <h3 id="result-h" tabindex="-1">Your request is ready to send</h3>
-        <p>WhatsApp should have opened with your details filled in. Press send there to message me. If it did not open, use the button below. Nothing is booked yet. I will message you to confirm availability and agree the price before any work starts.</p>
-        <a class="btn" id="waLink" href="https://wa.me/447547912737" target="_blank" rel="noopener">Open WhatsApp with my request</a>
-        <button type="button" class="btn btn-plain" id="copyMsg">Copy message instead</button>
-        <pre class="msg" id="preview"></pre>
+        <aside class="aside on-navy" aria-labelledby="before-h">
+          <h3 id="before-h">Before you send</h3>
+          <ul class="reset">
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>This form is a request only. Nothing is booked until we agree it by message.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>Please message to confirm availability and agree the price before any work starts.</span></li>
+            <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span>I may ask for a deposit. I will message you the details once the price is agreed.</span></li>
+          </ul>
+          <div class="btns">
+            <a class="btn btn-call" href="tel:07547912737"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call instead</a>
+            <a class="btn btn-wa" href="https://wa.me/447547912737" target="_blank" rel="noopener"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>Message on WhatsApp</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec alt" id="payment" aria-labelledby="pay-h">
+    <div class="wrap">
+      <p class="eyebrow">Payment</p>
+      <h2 id="pay-h">Price and deposits</h2>
+      <p class="sub">Clear and agreed before the work starts.</p>
+      <div class="cards3">
+        <div class="card"><div class="ico2"><svg class="i" aria-hidden="true"><use href="#i-tag"/></svg></div><h3>Price agreed first</h3><p>We agree the price by message before any work starts.</p></div>
+        <div class="card"><div class="ico2"><svg class="i" aria-hidden="true"><use href="#i-coin"/></svg></div><h3>Deposit if needed</h3><p>For some bookings I may ask for a deposit to secure your slot. I will tell you the amount once the price is agreed.</p></div>
+        <div class="card"><div class="ico2"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg></div><h3>Details sent privately</h3><p>I message you how to pay when it is needed. No payment details are shown on this website.</p></div>
+      </div>
+      <p class="notice warn"><b>Please do not send any money before the price is agreed.</b> Only use payment details that I message to you directly.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="about" aria-labelledby="about-h">
+    <div class="wrap about-grid">
+      <div>
+        <p class="eyebrow">About</p>
+        <h2 id="about-h">A local pair of hands</h2>
+        <p class="sub">DIY Helper is a local service in Nottingham for people who want a hand with DIY jobs and anything else useful. Send me the details and we will agree what is needed, when, and the price.</p>
+        <ul class="reset promise">
+          <li><div><b>Local</b><span>Serving Nottingham.</span></div></li>
+          <li><div><b>Reliable</b><span>I confirm availability by message before any work starts.</span></div></li>
+          <li><div><b>Affordable</b><span>The price is agreed with you before any work starts.</span></div></li>
+        </ul>
+      </div>
+      <div class="area-card on-navy">
+        <small>Service area</small>
+        <strong>Nottingham</strong>
+        <p>Not sure if you are in the area? Send your postcode and I will let you know.</p>
+        <svg viewBox="0 0 300 80" aria-hidden="true" fill="currentColor" preserveAspectRatio="xMidYMax meet">
+          <rect x="0" y="50" width="24" height="30"/><rect x="28" y="38" width="20" height="42"/><rect x="52" y="56" width="26" height="24"/>
+          <rect x="96" y="46" width="108" height="34"/><path d="M118 46a32 32 0 0 1 64 0z"/><rect x="147" y="6" width="6" height="10"/>
+          <rect x="208" y="52" width="26" height="28"/><rect x="238" y="34" width="22" height="46"/><rect x="264" y="58" width="36" height="22"/>
+        </svg>
       </div>
     </div>
   </section>
 </main>
 
-<footer class="contact" id="contact">
+<footer class="contact on-navy" id="contact">
   <div class="wrap">
+    <p class="eyebrow" style="color:var(--accent)">Contact</p>
     <h2>Get in touch</h2>
-    <div class="rows">
-      <div class="row">
-        <span class="k">Call or text</span>
+    <p class="sub">Call, text, WhatsApp or email. Please message to confirm availability and agree the price before any work starts.</p>
+    <div class="c-grid">
+      <div class="c-card">
+        <span class="k"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call or text</span>
         <span class="v"><a href="tel:07547912737">07547 912737</a></span>
-        <button type="button" class="copy" data-copy="07547912737" aria-label="Copy phone number 07547912737">Copy</button>
+        <div class="row"><a class="mini" href="tel:07547912737">Call now</a><button type="button" class="copy" data-copy="07547912737" aria-label="Copy phone number 07547912737">Copy</button></div>
       </div>
-      <div class="row">
-        <span class="k">WhatsApp</span>
-        <span class="v"><a href="https://wa.me/447547912737" target="_blank" rel="noopener">07547 912737</a></span>
+      <div class="c-card">
+        <span class="k"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</span>
+        <span class="v">07547 912737</span>
+        <div class="row"><a class="mini" href="https://wa.me/447547912737" target="_blank" rel="noopener">Open WhatsApp</a></div>
       </div>
-      <div class="row">
-        <span class="k">Email</span>
+      <div class="c-card">
+        <span class="k"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Email</span>
         <span class="v"><a href="mailto:kibsazen@gmail.com">kibsazen@gmail.com</a></span>
-        <button type="button" class="copy" data-copy="kibsazen@gmail.com" aria-label="Copy email address kibsazen@gmail.com">Copy</button>
+        <div class="row"><a class="mini" href="mailto:kibsazen@gmail.com">Send email</a><button type="button" class="copy" data-copy="kibsazen@gmail.com" aria-label="Copy email address kibsazen@gmail.com">Copy</button></div>
       </div>
-      <div class="row">
-        <span class="k">Service area</span>
+      <div class="c-card">
+        <span class="k"><svg class="i" aria-hidden="true"><use href="#i-pin"/></svg>Service area</span>
         <span class="v">Nottingham</span>
       </div>
     </div>
-    <p class="foot">Please message to confirm availability and agree the price before any work starts.</p>
+    <div class="foot"><span>DIY Helper. Local. Reliable. Affordable.</span><a href="#home">Back to top</a></div>
   </div>
 </footer>
+
+<nav class="dock on-navy" aria-label="Quick contact">
+  <a href="tel:07547912737" style="background:var(--accent);color:var(--accent-ink)" aria-label="Call 07547912737"><svg class="i" aria-hidden="true"><use href="#i-phone"/></svg>Call</a>
+  <a href="https://wa.me/447547912737" target="_blank" rel="noopener" style="background:#fff;color:#0e2466" aria-label="WhatsApp 07547912737 (opens WhatsApp)"><svg class="i" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp</a>
+  <a href="#booking" style="border-color:#fff;color:#fff"><svg class="i" aria-hidden="true"><use href="#i-cal"/></svg>Book</a>
+</nav>
 
 <script>
 (function () {
@@ -328,6 +561,34 @@ pre.msg {
   var WA = 'https://wa.me/447547912737';
   var live = $('live');
   function announce(t) { live.textContent = ''; setTimeout(function () { live.textContent = t; }, 30); }
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Menu */
+  var btn = $('menuBtn'), menu = $('menu');
+  function setMenu(open) {
+    menu.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  btn.addEventListener('click', function () { setMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { setMenu(false); btn.focus(); }
+  });
+  window.addEventListener('resize', function () { if (window.innerWidth >= 900) setMenu(false); });
+
+  /* Highlight the current section in the menu */
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]')), map = {};
+  links.forEach(function (a) { if (!a.classList.contains('cta')) map[a.getAttribute('href').slice(1)] = a; });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.removeAttribute('aria-current'); });
+        if (map[e.target.id]) map[e.target.id].setAttribute('aria-current', 'true');
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(map).forEach(function (id) { var el = $(id); if (el) io.observe(el); });
+  }
 
   /* Copy helper with fallback */
   function copyText(text, done) {
@@ -345,25 +606,24 @@ pre.msg {
       } else { fallback(); }
     } catch (e) { fallback(); }
   }
-  function flash(btn, ok, label) {
-    var old = btn.getAttribute('data-label') || btn.textContent;
-    btn.setAttribute('data-label', old);
-    btn.textContent = ok ? 'Copied' : 'Select and copy';
+  function flash(b, ok, label) {
+    var old = b.getAttribute('data-label') || b.textContent;
+    b.setAttribute('data-label', old);
+    b.textContent = ok ? 'Copied' : 'Select and copy';
     announce(ok ? label + ' copied' : 'Could not copy. Select the text and copy it.');
-    setTimeout(function () { btn.textContent = old; }, 1800);
+    setTimeout(function () { b.textContent = old; }, 1800);
   }
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () { copyText(b.getAttribute('data-copy'), function (ok) { flash(b, ok, 'Copied'); }); });
   });
 
-  /* Tiles pre-fill the job type */
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.tile').forEach(function (t) {
+  /* Service cards pre-fill the job type */
+  document.querySelectorAll('.svc').forEach(function (t) {
     t.addEventListener('click', function () {
       $('jobtype').value = t.getAttribute('data-job');
       clearErr('jobtype');
       $('booking').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
-      setTimeout(function () { ($('name').value ? $('details') : $('name')).focus({ preventScroll: true }); }, reduce ? 0 : 350);
+      setTimeout(function () { ($('name').value ? $('details') : $('name')).focus({ preventScroll: true }); }, reduce ? 0 : 450);
       announce('Job type set to ' + t.getAttribute('data-job'));
     });
   });
@@ -390,18 +650,13 @@ pre.msg {
     var d = $('date').value, tm = $('time').value, out = '';
     if (d) {
       var info = dayInfo(d);
-      if (info && info.kind === 'early') {
-        out = 'Late afternoon and evening slots (from about 4:30pm) usually suit best on that day.';
-      } else if (info && info.kind === 'late') {
-        out = 'Mornings and around midday (up to about 1pm) usually suit best on that day.';
-      }
+      if (info && info.kind === 'early') out = 'Late afternoon and evening slots (from about 4:30pm) usually suit best on that day.';
+      else if (info && info.kind === 'late') out = 'Mornings and around midday (up to about 1pm) usually suit best on that day.';
       if (info && tm && info.from !== undefined) {
-        var m = tm.split(':'); var mins = Number(m[0]) * 60 + Number(m[1]);
-        if (mins >= info.from && mins <= info.to) {
-          out = 'I may be busy at that time. You can still send it and we will agree a better time.';
-        } else {
-          out = 'That time may work. We will confirm by message.';
-        }
+        var m = tm.split(':'), mins = Number(m[0]) * 60 + Number(m[1]);
+        out = (mins >= info.from && mins <= info.to)
+          ? 'I may be busy at that time. You can still send it and we will agree a better time.'
+          : 'That time may work. We will confirm by message.';
       }
     }
     $('slot-h').textContent = out;
@@ -415,15 +670,8 @@ pre.msg {
   });
 
   /* Validation */
-  function setErr(id, msg) {
-    var e = $(id + '-e'), f = $(id);
-    e.textContent = msg; e.hidden = false; f.setAttribute('aria-invalid', 'true');
-  }
-  function clearErr(id) {
-    var e = $(id + '-e'), f = $(id);
-    if (e) { e.textContent = ''; e.hidden = true; }
-    f.removeAttribute('aria-invalid');
-  }
+  function setErr(id, msg) { var e = $(id + '-e'); e.textContent = msg; e.hidden = false; $(id).setAttribute('aria-invalid', 'true'); }
+  function clearErr(id) { var e = $(id + '-e'); if (e) { e.textContent = ''; e.hidden = true; } $(id).removeAttribute('aria-invalid'); }
   ['name', 'postcode', 'jobtype', 'details', 'date'].forEach(function (id) {
     $(id).addEventListener('input', function () { clearErr(id); });
     $(id).addEventListener('change', function () { clearErr(id); });
@@ -441,14 +689,9 @@ pre.msg {
       when = bits.join(' at ');
     }
     return [
-      'Hello DIY Helper, I would like to request a booking.',
-      '',
-      'Name: ' + v.name,
-      'Postcode: ' + v.postcode,
-      'Job type: ' + v.jobtype,
-      'Job description: ' + v.details,
-      'Preferred date/time: ' + when,
-      '',
+      'Hello DIY Helper, I would like to request a booking.', '',
+      'Name: ' + v.name, 'Postcode: ' + v.postcode, 'Job type: ' + v.jobtype,
+      'Job description: ' + v.details, 'Preferred date/time: ' + when, '',
       'Please confirm availability and the price before any work starts. Thank you.'
     ].join('\n');
   }
@@ -457,8 +700,7 @@ pre.msg {
     ev.preventDefault();
     var v = {
       name: $('name').value.trim(), postcode: $('postcode').value.trim().toUpperCase(),
-      jobtype: $('jobtype').value, details: $('details').value.trim(),
-      date: $('date').value, time: $('time').value
+      jobtype: $('jobtype').value, details: $('details').value.trim(), date: $('date').value, time: $('time').value
     };
     ['name', 'postcode', 'jobtype', 'details', 'date'].forEach(clearErr);
     var first = null;
